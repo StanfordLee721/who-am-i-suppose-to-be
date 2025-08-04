@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>台灣 CTO 薪資完整分析</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+            margin-bottom: 30px;
+            font-size: 2.5em;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .salary-overview {
+            background: linear-gradient(135deg, #fd79a8 0%, #e84393 100%);
+            color: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin: 30px 0;
+            text-align: center;
+        }
+        
+        .salary-range {
+            font-size: 3em;
+            font-weight: bold;
+            margin: 20px 0;
+            color: #ffd32a;
+        }
+        
+        .company-tiers {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 25px;
+            margin: 40px 0;
+        }
+        
+        .tier-card {
+            border-radius: 15px;
+            padding: 25px;
+            color: white;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+        
+        .tier-card:hover {
+            transform: scale(1.02);
+        }
+        
+        .tier-startup {
+            background: linear-gradient(135deg, #74b9ff 0%, #0984e3 100%);
+        }
+        
+        .tier-mid {
+            background: linear-gradient(135deg, #00b894 0%, #00a085 100%);
+        }
+        
+        .tier-large {
+            background: linear-gradient(135deg, #a29bfe 0%, #6c5ce7 100%);
+        }
+        
+        .tier-foreign {
+            background: linear-gradient(135deg, #fbb034 0%, #ffb74d 100%);
+        }
+        
+        .tier-title {
+            font-size: 1.5em;
+            font-weight: bold;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        
+        .salary-amount {
+            font-size: 2.2em;
+            font-weight: bold;
+            text-align: center;
+            margin: 15px 0;
+            color: #fff;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .company-examples {
+            margin-top: 15px;
+            font-size: 0.9em;
+            opacity: 0.9;
+        }
+        
+        .details-section {
+            background: linear-gradient(135deg, #2d3436 0%, #636e72 100%);
+            color: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin: 30px 0;
+        }
+        
+        .details-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 20px;
+        }
+        
+        .detail-card {
+            background: rgba(255,255,255,0.1);
+            border-radius: 10px;
+            padding: 20px;
+            border-left: 4px solid rgba(255,255,255,0.5);
+        }
+        
+        .compensation-breakdown {
+            background: linear-gradient(135deg, #00cec9 0%, #55a3ff 100%);
+            color: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin: 30px 0;
+        }
+        
+        .comp-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .comp-card {
+            background: rgba(255,255,255,0.1);
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .comp-value {
+            font-size: 1.8em;
+            font-weight: bold;
+            margin: 10px 0;
+            color: #ffd32a;
+        }
+        
+        .market-factors {
+            background: linear-gradient(135deg, #e17055 0%, #d63031 100%);
+            color: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin: 30px 0;
+        }
+        
+        .factors-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .factor-card {
+            background: rgba(255,255,255,0.1);
+            border-radius: 10px;
+            padding: 20px;
+            border-left: 4px solid rgba(255,255,255,0.5);
+        }
+        
+        .career-progression {
+            background: linear-gradient(135deg, #8e44ad 0%, #3742fa 100%);
+            color: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin: 30px 0;
+        }
+        
+        .progression-timeline {
+            margin: 20px 0;
+        }
+        
+        .timeline-item {
+            display: flex;
+            align-items: center;
+            margin: 20px 0;
+            padding: 20px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 10px;
+            border-left: 4px solid rgba(255,255,255,0.5);
+        }
+        
+        .timeline-year {
+            background: rgba(255,255,255,0.2);
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            margin-right: 20px;
+            min-width: 100px;
+            text-align: center;
+        }
+        
+        .negotiation-tips {
+            background: linear-gradient(135deg, #fdcb6e 0%, #e17055 100%);
+            color: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin: 30px 0;
+        }
+        
+        .tips-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .tip-card {
+            background: rgba(255,255,255,0.1);
+            border-radius: 10px;
+            padding: 20px;
+            border-left: 4px solid rgba(255,255,255,0.5);
+        }
+        
+        .warning-box {
+            background: rgba(231, 76, 60, 0.1);
+            border: 2px solid rgba(231, 76, 60, 0.3);
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+            color: #2c3e50;
+        }
+        
+        .success-box {
+            background: rgba(46, 204, 113, 0.1);
+            border: 2px solid rgba(46, 204, 113, 0.3);
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+            color: #2c3e50;
+        }
+        
+        .equity-calculator {
+            background: linear-gradient(135deg, #00b894 0%, #00a085 100%);
+            color: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin: 30px 0;
+        }
+        
+        .calc-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 20px;
+        }
+        
+        .calc-card {
+            background: rgba(255,255,255,0.1);
+            border-radius: 10px;
+            padding: 25px;
+            text-align: center;
+        }
+        
+        .calc-result {
+            font-size: 2em;
+            font-weight: bold;
+            color: #ffd32a;
+            margin: 15px 0;
+        }
+        
+        .market-comparison {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            border-radius: 15px;
+            padding: 30px;
+            margin: 30px 0;
+            color: #2c3e50;
+        }
+        
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .comparison-table th {
+            background: #3498db;
+            color: white;
+            padding: 15px;
+            text-align: center;
+        }
+        
+        .comparison-table td {
+            padding: 12px 15px;
+            text-align: center;
+            border-bottom: 1px solid #ecf0f1;
+        }
+        
+        .comparison-table tr:nth-child(even) {
+            background: #f8f9fa;
+        }
+        
+        .highlight {
+            background: #fff3cd !important;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>💼 台灣 CTO 薪資完整分析</h1>
+        
+        <!-- 薪資總覽 -->
+        <div class="salary-overview">
+            <h2>🎯 CTO 薪資區間總覽</h2>
+            <div class="salary-range">200萬 - 1000萬+</div>
+            <div style="font-size: 1.2em; margin-top: 20px;">
+                ⭐ 根據公司規模、產業類型、個人經驗而有巨大差異<br>
+                💰 通常包含基本薪資 + 獎金 + 股權/選擇權
+            </div>
+        </div>
+
+        <!-- 分級薪資 -->
+        <div class="company-tiers">
+            <div class="tier-card tier-startup">
+                <div class="tier-title">🚀 新創公司 (A-C輪)</div>
+                <div class="salary-amount">200-500萬</div>
+                <div><strong>+ 股權：</strong>0.5%-5%</div>
+                <div class="company-examples">
+                    <strong>代表公司：</strong><br>
+                    • 早期新創：Gogoro、17Media<br>
+                    • 成長期：iChef、KKday、Dcard<br>
+                    • 獨角獸：91APP、Appier
+                </div>
+                <div style="margin-top: 15px; font-size: 0.9em;">
+                    <strong>⚡ 特色：</strong>高風險高報酬，股權潛在價值巨大
+                </div>
+            </div>
+            
+            <div class="tier-card tier-mid">
+                <div class="tier-title">🏢 中型企業 (上市櫃)</div>
+                <div class="salary-amount">300-800萬</div>
+                <div><strong>+ 分紅股票：</strong>30-100萬/年</div>
+                <div class="company-examples">
+                    <strong>代表公司：</strong><br>
+                    • 電商：momo、PChome、東森<br>
+                    • 遊戲：雷亞、智冠、昱泉<br>
+                    • 軟體：精誠、叡揚、敦陽科
+                </div>
+                <div style="margin-top: 15px; font-size: 0.9em;">
+                    <strong>⚖️ 特色：</strong>風險適中，穩定成長
+                </div>
+            </div>
+            
+            <div class="tier-card tier-large">
+                <div class="tier-title">🏭 大型企業 (傳統+科技)</div>
+                <div class="salary-amount">400-1200萬</div>
+                <div><strong>+ 績效獎金：</strong>3-6個月</div>
+                <div class="company-examples">
+                    <strong>代表公司：</strong><br>
+                    • 科技：台積電、聯發科、鴻海<br>
+                    • 金融：國泰、富邦、玉山<br>
+                    • 電信：中華電信、遠傳、台哥大
+                </div>
+                <div style="margin-top: 15px; font-size: 0.9em;">
+                    <strong>🛡️ 特色：</strong>穩定高薪，完整福利
+                </div>
+            </div>
+            
+            <div class="tier-card tier-foreign">
+                <div class="tier-title">🌍 外商科技公司</div>
+                <div class="salary-amount">600-2000萬+</div>
+                <div><strong>+ RSU股票：</strong>200-500萬/年</div>
+                <div class="company-examples">
+                    <strong>代表公司：</strong><br>
+                    • 雲端：Google、Microsoft、AWS<br>
+                    • 社群：Meta、LinkedIn<br>
+                    • 企業軟體：Salesforce、VMware
+                </div>
+                <div style="margin-top: 15px; font-size: 0.9em;">
+                    <strong>🌟 特色：</strong>國際級薪資水準
+                </div>
+            </div>
+        </div>
+
+        <!-- 薪資結構分析 -->
+        <div class="compensation-breakdown">
+            <h2 style="text-align: center; margin-bottom: 30px;">💰 CTO 薪資結構分析</h2>
+            <div class="comp-grid">
+                <div class="comp-card">
+                    <h3>💵 基本薪資</h3>
+                    <div class="comp-value">60-70%</div>
+                    <div>固定月薪<br>通常 12-14 個月</div>
+                </div>
+                <div class="comp-card">
+                    <h3>🎯 績效獎金</h3>
+                    <div class="comp-value">10-20%</div>
+                    <div>年終獎金<br>績效達成獎勵</div>
+                </div>
+                <div class="comp-card">
+                    <h3>📈 股權/選擇權</h3>
+                    <div class="comp-value">15-25%</div>
+                    <div>長期激勵<br>公司成長分享</div>
+                </div>
+                <div class="comp-card">
+                    <h3>🎁 其他福利</h3>
+                    <div class="comp-value">5-10%</div>
+                    <div>保險、津貼<br>培訓、設備</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 國際薪資比較 -->
+        <div class="market-comparison">
+            <h2 style="text-align: center; margin-bottom: 30px;">🌏 國際薪資水準比較</h2>
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th>地區/國家</th>
+                        <th>CTO 年薪 (USD)</th>
+                        <th>CTO 年薪 (TWD)</th>
+                        <th>生活成本指數</th>
+                        <th>相對購買力</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>美國 (矽谷)</strong></td>
+                        <td>$300K - $800K</td>
+                        <td>900萬 - 2400萬</td>
+                        <td>100</td>
+                        <td>高</td>
+                    </tr>
+                    <tr>
+                        <td><strong>新加坡</strong></td>
+                        <td>$200K - $500K</td>
+                        <td>600萬 - 1500萬</td>
+                        <td>85</td>
+                        <td>高</td>
+                    </tr>
+                    <tr class="highlight">
+                        <td><strong>台灣</strong></td>
+                        <td>$70K - $350K</td>
+                        <td>200萬 - 1000萬</td>
+                        <td>45</td>
+                        <td>中高</td>
+                    </tr>
+                    <tr>
+                        <td><strong>香港</strong></td>
+                        <td>$150K - $400K</td>
+                        <td>450萬 - 1200萬</td>
+                        <td>75</td>
+                        <td>中</td>
+                    </tr>
+                    <tr>
+                        <td><strong>日本</strong></td>
+                        <td>$120K - $300K</td>
+                        <td>360萬 - 900萬</td>
+                        <td>70</td>
+                        <td>中</td>
+                    </tr>
+                </tbody>
+            </table>
+            <div style="margin-top: 20px; font-size: 0.9em; color: #7f8c8d;">
+                * 匯率以 1 USD = 30 TWD 計算<br>
+                * 生活成本指數以美國為基準 (100)
+            </div>
+        </div>
+
+        <!-- 影響薪資的因素 -->
+        <div class="market-factors">
+            <h2 style="text-align: center; margin-bottom: 30px;">📊 影響 CTO 薪資的關鍵因素</h2>
+            <div class="factors-grid">
+                <div class="factor-card">
+                    <h3>🎓 技術背景</h3>
+                    <div>• <strong>全端技術棧：</strong>+20-30%<br>
+                    • <strong>資安專精：</strong>+25-40%<br>
+                    • <strong>AI/ML 經驗：</strong>+15-25%<br>
+                    • <strong>雲端架構：</strong>+20-30%</div>
+                </div>
+                <div class="factor-card">
+                    <h3>💼 管理經驗</h3>
+                    <div>• <strong>團隊規模：</strong>每 10 人 +10%<br>
+                    • <strong>跨部門協作：</strong>+15%<br>
+                    • <strong>預算管理：</strong>+10-20%<br>
+                    • <strong>國際經驗：</strong>+20-30%</div>
+                </div>
+                <div class="factor-card">
+                    <h3>🏢 公司階段</h3>
+                    <div>• <strong>Pre-A：</strong>低薪高股權<br>
+                    • <strong>成長期：</strong>平衡薪股<br>
+                    • <strong>成熟期：</strong>高薪低股權<br>
+                    • <strong>上市公司：</strong>穩定高薪</div>
+                </div>
+                <div class="factor-card">
+                    <h3>🎯 產業領域</h3>
+                    <div>• <strong>FinTech：</strong>+30-50%<br>
+                    • <strong>AI/數據：</strong>+25-40%<br>
+                    • <strong>資安：</strong>+35-45%<br>
+                    • <strong>電商：</strong>+10-20%</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 以您的背景為例 -->
+        <div class="success-box">
+            <h2 style="color: #27ae60; margin-top: 0;">🎯 以您的技能背景評估</h2>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 30px; align-items: center;">
+                <div>
+                    <h3>您的優勢技能：</h3>
+                    <div>✅ <strong>資安架構師經驗</strong> → +35-45%<br>
+                    ✅ <strong>多語言開發能力</strong> → +25-35%<br>
+                    ✅ <strong>全端技術棧</strong> → +20-30%<br>
+                    ✅ <strong>資料分析能力</strong> → +15-25%<br>
+                    🔄 <strong>DevOps 技能 (學習中)</strong> → +20-30%</div>
+                </div>
+                <div style="text-align: center;">
+                    <h3 style="color: #e74c3c;">預估薪資區間：</h3>
+                    <div style="font-size: 2.5em; font-weight: bold; color: #27ae60;">400-800萬</div>
+                    <div style="font-size: 1.1em; margin-top: 10px;">
+                        新創：400-600萬 + 股權<br>
+                        大企業：600-800萬 + 獎金<br>
+                        外商：800萬+ + RSU
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 股權價值計算 -->
+        <div class="equity-calculator">
+            <h2 style="text-align: center; margin-bottom: 30px;">📈 股權價值潛力計算</h2>
+            <div class="calc-grid">
+                <div class="calc-card">
+                    <h3>🚀 早期新創 (Pre-A)</h3>
+                    <div><strong>股權：</strong>2-5%</div>
+                    <div><strong>目前估值：</strong>1億</div>
+                    <div class="calc-result">200-500萬</div>
+                    <div style="font-size: 0.9em;">如果 5 年後估值達 50億<br>→ 價值 1-2.5億</div>
+                </div>
+                <div class="calc-card">
+                    <h3>📈 成長期 (B-C輪)</h3>
+                    <div><strong>股權：</strong>0.5-2%</div>
+                    <div><strong>目前估值：</strong>10億</div>
+                    <div class="calc-result">500-2000萬</div>
+                    <div style="font-size: 0.9em;">如果 IPO 估值達 100億<br>→ 價值 5000萬-2億</div>
+                </div>
+                <div class="calc-card">
+                    <h3>🏢 上市公司 RSU</h3>
+                    <div><strong>年度 RSU：</strong>200-500萬</div>
+                    <div><strong>4年既得：</strong>800-2000萬</div>
+                    <div class="calc-result">穩定現金流</div>
+                    <div style="font-size: 0.9em;">每年可變現<br>風險較低</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 職涯發展路徑 -->
+        <div class="career-progression">
+            <h2 style="text-align: center; margin-bottom: 30px;">🚀 CTO 職涯發展路徑</h2>
+            <div class="progression-timeline">
+                <div class="timeline-item">
+                    <div class="timeline-year">現在</div>
+                    <div>
+                        <strong>Senior Engineer / Architect</strong><br>
+                        • 技術專精深化<br>
+                        • 開始帶小團隊<br>
+                        • 薪資：150-250萬
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-year">1-2年</div>
+                    <div>
+                        <strong>Engineering Manager / Tech Lead</strong><br>
+                        • 團隊管理經驗<br>
+                        • 技術決策參與<br>
+                        • 薪資：200-350萬
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-year">3-5年</div>
+                    <div>
+                        <strong>VP Engineering / CTO (中小企業)</strong><br>
+                        • 技術戰略制定<br>
+                        • 跨部門協作<br>
+                        • 薪資：300-600萬
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-year">5-10年</div>
+                    <div>
+                        <strong>CTO (大企業) / 創業</strong><br>
+                        • 企業級技術領導<br>
+                        • 投資人溝通<br>
+                        • 薪資：500-1000萬+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 薪資談判技巧 -->
+        <div class="negotiation-tips">
+            <h2 style="text-align: center; margin-bottom: 30px;">💡 薪資談判必勝技巧</h2>
+            <div class="tips-grid">
+                <div class="tip-card">
+                    <h3>📊 數據準備</h3>
+                    <div>• 收集同行業薪資資料<br>
+                    • 準備個人成就量化數據<br>
+                    • 了解公司財務狀況<br>
+                    • 研究股權激勵政策</div>
+                </div>
+                <div class="tip-card">
+                    <h3>🎯 談判策略</h3>
+                    <div>• 先談職責再談薪資<br>
+                    • 提出薪資區間而非固定數字<br>
+                    • 考慮總體薪酬包裹<br>
+                    • 預留談判空間</div>
+                </div>
+                <div class="tip-card">
+                    <h3>💰 薪酬結構</h3>
+                    <div>• 基薪 vs 變動薪資比例<br>
+                    • 股權既得時程<br>
+                    • 福利和津貼<br>
+                    • 進修和培訓預算</div>
+                </div>
+                <div class="tip-card">
+                    <h3>⚡ 談判時機</h3>
+                    <div>• Offer 階段最有議價力<br>
+                    • 年度績效評估時<br>
+                    • 公司融資或業績好時<br>
+                    • 有其他 Offer 時</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 重要提醒 -->
+        <div class="warning-box">
+            <h3 style="margin-top: 0;">⚠️ CTO 職位注意事項</h3>
+            <div><strong>高責任：</strong>技術決策失誤可能影響整個公司<br>
+            <strong>長工時：</strong>需要隨時待命解決技術問題<br>
+            <strong>持續學習：</strong>技術發展快速，需要不斷更新知識<br>
+            <strong>人才競爭：</strong>頂尖 CTO 人才稀缺，競爭激烈</div>
+        </div>
+
+        <!-- 結論 -->
+                        <div class="details-section">
+            <h2 style="text-align: center; margin-bottom: 30px;">🎯 結論與建議</h2>
+            <div class="details-grid">
+                <div class="detail-card">
+                    <h3>📈 市場前景</h3>
+                    <div>台灣數位轉型需求持續增長，優秀 CTO 供不應求。特別是具備資安背景的技術領導者，在金融、醫療、政府部門都是稀缺人才。</div>
+                </div>
+                <div class="detail-card">
+                    <h3>💼 職業發展</h3>
+                    <div>CTO 不只是技術職位，更是戰略職位。需要具備技術視野、商業思維、領導能力和溝通技巧的複合型人才。</div>
+                </div>
+                <div class="detail-card">
+                    <h3>🎯 成功關鍵</h3>
+                    <div>技術深度 + 管理廣度 + 行業洞察 + 團隊領導。持續學習新技術趨勢，關注市場變化，培養跨領域思維。</div>
+                </div>
+                <div class="detail-card">
+                    <h3>⚡ 立即建議</h3>
+                    <div>以您的技能背景，建議直接瞄準 CTO 或技術總監職位。不要低估自己的價值，您的複合型背景正是市場最需要的！</div>
+                </div>
+            </div>
+            
+            <div style="background: rgba(255,255,255,0.1); padding: 25px; border-radius: 10px; margin-top: 30px; text-align: center;">
+                <h3 style="color: #ffd700; margin-bottom: 15px;">🚀 最終建議</h3>
+                <div style="font-size: 1.2em; line-height: 1.8;">
+                    <strong>不要等待完美時機，現在就是最好的時機！</strong><br><br>
+                    您的技能組合已經遠超大多數 CTO 的要求。<br>
+                    市場正在等待像您這樣的跨領域領袖。<br><br>
+                    <span style="color: #ffd700; font-weight: bold; font-size: 1.1em;">
+                        相信自己的價值，勇敢追求應得的薪資和地位！
+                    </span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 添加一些互動效果
+        document.addEventListener('DOMContentLoaded', function() {
+            // 為薪資卡片添加特殊效果
+            const salaryCards = document.querySelectorAll('.salary-card, .position-card');
+            salaryCards.forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.transform = 'scale(1.03)';
+                    this.style.transition = 'transform 0.3s ease';
+                });
+                
+                card.addEventListener('mouseleave', function() {
+                    this.style.transform = 'scale(1)';
+                });
+            });
+            
+            // 添加激勵提示
+            let clickCount = 0;
+            document.addEventListener('click', function() {
+                clickCount++;
+                if (clickCount % 10 === 0) {
+                    const messages = [
+                        '💰 您的價值遠超想像！',
+                        '🚀 準備好改變世界了嗎？',
+                        '👑 CTO 的位置在等著您！',
+                        '⭐ 相信自己的實力！'
+                    ];
+                    const randomMessage = messages[Math.floor(Math.random() * messages.length)];
+                    
+                    // 創建提示元素
+                    const tip = document.createElement('div');
+                    tip.innerHTML = randomMessage;
+                    tip.style.position = 'fixed';
+                    tip.style.top = '20px';
+                    tip.style.right = '20px';
+                    tip.style.background = 'linear-gradient(135deg, #ffd700 0%, #ffb347 100%)';
+                    tip.style.color = '#2c3e50';
+                    tip.style.padding = '15px 20px';
+                    tip.style.borderRadius = '10px';
+                    tip.style.fontWeight = 'bold';
+                    tip.style.zIndex = '9999';
+                    tip.style.boxShadow = '0 5px 15px rgba(0,0,0,0.3)';
+                    tip.style.animation = 'fadeInOut 3s ease-in-out';
+                    
+                    document.body.appendChild(tip);
+                    
+                    setTimeout(() => {
+                        tip.remove();
+                    }, 3000);
+                }
+            });
+        });
+        
+        // 添加 CSS 動畫
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes fadeInOut {
+                0% { opacity: 0; transform: translateY(-20px); }
+                20% { opacity: 1; transform: translateY(0); }
+                80% { opacity: 1; transform: translateY(0); }
+                100% { opacity: 0; transform: translateY(-20px); }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
